@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "81207315567",
+    "firebase_url": "https://pawtracker-602-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "pawtracker-602",
+    "storage_bucket": "pawtracker-602.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:81207315567:android:474a90289ba3418762d19a",
+        "android_client_info": {
+          "package_name": "com.example.pawrescue"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "81207315567-aea3vnirpo92lqonn82gr66s7jugnhlc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB19y5_2xJQQGn53hQ_LNDtmd4bHdYSZfY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "81207315567-aea3vnirpo92lqonn82gr66s7jugnhlc.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

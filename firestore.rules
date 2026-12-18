@@ -1,0 +1,55 @@
+rules_version = '2';
+
+// Paw Rescue — Firestore security rules.
+// Paste into Firebase console > Firestore Database > Rules > Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // User profiles: readable by any signed-in user (admin lists, display names),
+    // writable only by the owner (and admins).
+    match /users/{uid} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow update: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // Animal cases: everyone signed in can read (map markers) and create
+    // reports; admins can also create/seed any case (demo data, admin-added
+    // cases) and update status or delete.
+    match /cases/{caseId} {
+      allow read: if isSignedIn();
+      allow create: if isAdmin()
+        || (isSignedIn()
+            && request.resource.data.userId == request.auth.uid
+            && request.resource.data.status == 'New');
+      allow update: if isAdmin()
+        || (isSignedIn()
+            && request.auth.uid == resource.data.userId
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['animalType', 'category', 'description', 'photoBase64', 'address']));
+      allow delete: if isAdmin();
+    }
+
+    // Username uniqueness index: readable/writable by signed-in users; deletable by admins.
+    match /usernames/{uname} {
+      allow read, create, update: if isSignedIn();
+      allow delete: if isAdmin();
+    }
+
+    // Shelters: readable by signed-in users; managed by admins.
+    match /shelters/{shelterId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+  }
+}
