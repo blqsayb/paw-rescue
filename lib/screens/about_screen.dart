@@ -7,7 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
-  static const String appWebsite = 'https://github.com/blqsayb/paw-rescue'; // TODO: replace with your GitHub repo URL
+  static const String appWebsite = 'https://github.com/blqsayb/paw-rescue';
 
   static const List<(String name, String matric, String role)> developers = [
     ('NUR BALQIS BINTI MD AYUB', '2025228256', 'Mobile App Developer'),
