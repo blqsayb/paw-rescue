@@ -72,20 +72,7 @@ lib/
         └── admin_users.dart
 ```
 
-## 4. Rubric coverage
-
-| Rubric | Where |
-|---|---|
-| Login & profile info | `login_screen.dart`, `profile_screen.dart` (real name, username, session via `authStateChanges`) |
-| Basic map | `rescue_map.dart` (OpenStreetMap via `flutter_map`) |
-| Current location + case markers | `home_screen.dart`, `rescue_map_screen.dart` (emoji markers colored by status) |
-| Report submission | `report_screen.dart` (auto GPS/date/time, photo upload, saved to Firestore) |
-| About page + clickable URL | `about_screen.dart` |
-| Multi-screen UI, custom colors, app title, unique icon | `theme.dart`, app label `Paw Rescue`, `assets/icon.png` |
-| Admin interface + search/filter | `admin_manage_cases.dart` (by type, category, date, status) |
-| Admin CRUD | `admin_manage_cases.dart`, `admin_shelters.dart` (changes reflect live on mobile via Firestore streams) |
-
-## 5. Credits
+## 4. Credits
 
 - Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 - Backend by Firebase
