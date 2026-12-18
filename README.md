@@ -3,6 +3,15 @@
 **Crowdsourced Stray Animal Reporting and Rescue Monitoring System**
 — ICT602 Mobile Technology Group Project
 
+## Team Members
+
+| Name | Matric No. | Role |
+|---|---|---|
+| Nur Balqis binti Md Ayub | 2025228256 | Mobile App Developer |
+| Nur Azila Balqis binti Mohamad Yasin | 2025432714 | Web Admin Developer |
+| Nur Izzah Fatin binti Fadzlah | 2025429904 | Backend & Data Lead |
+| Izzat Izzani bin Mohd Nasir | 2025219938 | UI/UX Designer |
+
 One Flutter/Dart codebase, two products:
 
 | Platform | What it does |
