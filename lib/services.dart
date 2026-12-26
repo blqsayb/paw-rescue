@@ -74,9 +74,16 @@ class AuthService {
   bool get isLoggedIn => _auth.currentUser != null;
 
   Future<bool> _isUsernameTaken(String lower, {String? excludeUid}) async {
-    final snap = await _db.collection('users').get();
-    for (final doc in snap.docs) {
-      if (excludeUid != null && doc.id == excludeUid) continue;
+    // Query the lower-case index field directly — handles demo users that
+    // predate usernameLower (falls back to scanning username).
+    final snap = await _db
+        .collection('users')
+        .where('usernameLower', isEqualTo: lower)
+        .get();
+    if (snap.docs.any((d) => d.id != excludeUid)) return true;
+    final legacy = await _db.collection('users').get();
+    for (final doc in legacy.docs) {
+      if (doc.id == excludeUid) continue;
       final d = doc.data();
       final existing = normalizeUsername(
         (d['usernameLower'] as String?) ?? (d['username'] as String?) ?? '',
@@ -87,6 +94,8 @@ class AuthService {
   }
 
   /// Email + password sign up; creates the /users/{uid} profile document.
+  /// Username uniqueness is checked BEFORE the Auth account is created, so
+  /// a rejected username never leaves behind a half-registered account.
   Future<User?> signUp({
     required String name,
     required String username,
@@ -97,25 +106,18 @@ class AuthService {
     final lower = clean.toLowerCase();
     isSigningUp.value = true;
     try {
+      // Reject taken usernames before creating anything.
+      if (await _isUsernameTaken(lower)) {
+        throw UsernameTakenException(
+          'Username "@$clean" is already taken. Please choose another one.',
+        );
+      }
       final cred = await _auth.createUserWithEmailAndPassword(
         email: email.trim(),
         password: password,
       );
       final user = cred.user;
       if (user != null) {
-        if (await _isUsernameTaken(lower, excludeUid: user.uid)) {
-          try {
-            await user.delete();
-          } catch (_) {
-            // Fallback sign out if delete fails.
-          }
-          if (_auth.currentUser != null) {
-            await _auth.signOut();
-          }
-          throw UsernameTakenException(
-            'Username "@$clean" is already taken. Please choose another one.',
-          );
-        }
         await _db.collection('users').doc(user.uid).set({
           'name': name.trim(),
           'username': clean,
