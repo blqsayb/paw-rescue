@@ -59,19 +59,16 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
   Future<void> _openEditDialog(AnimalCase c, String? effectiveAddress) async {
     final saved = await showDialog<bool>(
       context: context,
-      builder: (_) => _EditCaseDialog(
-        animalCase: c,
-        initialAddress: effectiveAddress,
-      ),
+      builder: (_) =>
+          _EditCaseDialog(animalCase: c, initialAddress: effectiveAddress),
     );
     if (saved == true && mounted) {
       setState(() {
         _resolvedAddress = null;
         _lastLookupKey = null;
       });
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Case details updated')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Case details updated')));
     }
   }
 
@@ -228,7 +225,10 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
               borderRadius: BorderRadius.circular(18),
               child: Container(
                 color: Colors.black,
-                constraints: const BoxConstraints(maxWidth: 960, maxHeight: 720),
+                constraints: const BoxConstraints(
+                  maxWidth: 960,
+                  maxHeight: 720,
+                ),
                 child: InteractiveViewer(
                   minScale: 0.8,
                   maxScale: 4.0,
@@ -590,6 +590,40 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
                   ),
                 ],
               ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'USER AGENT',
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      letterSpacing: 0.7,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.inkSoft,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.devices_rounded,
+                        size: 16,
+                        color: AppColors.inkSoft,
+                      ),
+                      const SizedBox(width: 5),
+                      Text(
+                        c.userAgent.isEmpty ? '—' : c.userAgent,
+                        style: const TextStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.ink,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ],
           ),
         ],
@@ -695,10 +729,7 @@ class _EditCaseDialog extends StatefulWidget {
   final AnimalCase animalCase;
   final String? initialAddress;
 
-  const _EditCaseDialog({
-    required this.animalCase,
-    this.initialAddress,
-  });
+  const _EditCaseDialog({required this.animalCase, this.initialAddress});
 
   @override
   State<_EditCaseDialog> createState() => _EditCaseDialogState();
@@ -761,8 +792,7 @@ class _EditCaseDialogState extends State<_EditCaseDialog> {
         });
       } else {
         setState(() {
-          _error =
-              'Selected photo is too large or unsupported. Please try a smaller JPG/PNG photo.';
+          _error = 'Selected photo is too large or unsupported. Please try a smaller JPG/PNG photo.';
         });
       }
     } catch (_) {
@@ -931,9 +961,9 @@ class _EditCaseDialogState extends State<_EditCaseDialog> {
                         onPressed: _saving
                             ? null
                             : () => setState(() {
-                                  _photoBase64 = null;
-                                  _photoDirty = true;
-                                }),
+                                _photoBase64 = null;
+                                _photoDirty = true;
+                              }),
                         icon: const Icon(
                           Icons.delete_outline,
                           size: 16,
